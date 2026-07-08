@@ -33,7 +33,6 @@ function App() {
       return [selectedPlace, ...prevPickedPlaces];
     });
   }
-
   const handleRemovePlace = useCallback(async function handleRemovePlace() {
     setUserPlaces((prevPickedPlaces) =>
       prevPickedPlaces.filter((place) => place.id !== selectedPlace.current.id)
