@@ -3,6 +3,7 @@ import Places from "./Places.jsx";
 import ErrorPage from "./ErrorPage.jsx";
 import { sortPlacesByDistance } from "../loc.js";
 import { fetchAvailablePlaces } from "../http.js";
+
 export default function AvailablePlaces({ onSelectPlace }) {
   const [isFetching, setIsFetching] = useState(false);
   const [availablePlaces, setAvailablePlaces] = useState([]);
@@ -28,6 +29,7 @@ export default function AvailablePlaces({ onSelectPlace }) {
         setError({
           message: error.message || "Could not fetch places, please try again.",
         });
+
         setIsFetching(false);
       }
     }
@@ -37,13 +39,14 @@ export default function AvailablePlaces({ onSelectPlace }) {
   if (error) {
     return <ErrorPage title="An Error Occured" message={error.message} />;
   }
+  
   return (
     <Places
       title="Available Places"
       places={availablePlaces}
       isLoading={isFetching}
       loadingText="Fetching place data..."
-      fallbackText="No places available."
+      fallbackText="Fetching places available."
       onSelectPlace={onSelectPlace}
     />
   );
